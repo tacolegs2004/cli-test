@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+# echo "Hello world!"
+
+# catch first arguments with $1
+
+NAMES=("taco" "boyo")
+
+scan_your_ip() {
+  command curl "https://ipecho.net/plain"
+}
+
+print_your_name() {
+  echo $USER
+}
+
+case "$1" in
+-s | --scan)
+  # execute if arguments in $1 to equal "-s" or "--scan" or "--test"
+  scan_your_ip
+  ;;
+--ascii)
+  figlet $2
+  ;;
+--test | -t)
+  read -p "What is your name? " name_input
+
+  if [[ name != "taco" ]]; then
+    echo "You are not the admin."
+  fi
+
+  echo $name_input
+  ;;
+--list | -l)
+  for name in NAMES; do
+    echo "$name of names"
+  done
+
+  ;;
+*)
+  # else
+  echo "Usage: (-s|--scan|--test|--ascii)"
+  ;;
+esac
